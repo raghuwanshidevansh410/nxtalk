@@ -1,0 +1,143 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@300;400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Design Tokens ── */
+:root {
+  --accent:        #a78bfa;
+  --accent-hover:  #b99ffb;
+  --accent-text:   #fff;
+  --accent-glow:   rgba(167,139,250,0.4);
+  --glass:         rgba(255,255,255,0.06);
+  --glass-hover:   rgba(255,255,255,0.10);
+  --glass-active:  rgba(167,139,250,0.13);
+  --glass-border:  rgba(255,255,255,0.11);
+  --glass-border-strong: rgba(255,255,255,0.20);
+  --text-1:  rgba(255,255,255,0.93);
+  --text-2:  rgba(255,255,255,0.55);
+  --text-3:  rgba(255,255,255,0.28);
+  --online:  #34d399;
+  --offline: rgba(255,255,255,0.2);
+
+  /* ChatPage compat vars */
+  --bg-root:          #0f0c29;
+  --bg-sidebar:       rgba(255,255,255,0.04);
+  --bg-main:          transparent;
+  --bg-topbar:        rgba(255,255,255,0.04);
+  --bg-input:         rgba(255,255,255,0.05);
+  --bg-hover:         rgba(255,255,255,0.06);
+  --bg-active:        rgba(167,139,250,0.13);
+  --bg-panel:         rgba(18,12,48,0.88);
+  --bg-bubble-me:     rgba(167,139,250,0.22);
+  --bg-bubble-them:   rgba(255,255,255,0.07);
+  --border:           rgba(255,255,255,0.09);
+  --border-focus:     rgba(167,139,250,0.6);
+  --text-primary:     rgba(255,255,255,0.93);
+  --text-secondary:   rgba(255,255,255,0.55);
+  --text-muted:       rgba(255,255,255,0.28);
+  --text-placeholder: rgba(255,255,255,0.22);
+  --text-bubble-me:   rgba(255,255,255,0.95);
+  --text-bubble-them: rgba(255,255,255,0.82);
+  --active-bar:       #a78bfa;
+  --shadow:           0 8px 40px rgba(0,0,0,0.55);
+}
+
+/* ── Mesh gradient background ── */
+.mesh-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 12% 18%, rgba(139,92,246,0.38) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 88% 82%, rgba(99,102,241,0.32) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 38% at 52% 52%, rgba(236,72,153,0.14) 0%, transparent 60%),
+    linear-gradient(160deg, #0f0c29 0%, #130d2e 50%, #0d1230 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ── Keyframes ── */
+@keyframes orbA  { 0%,100%{transform:translate(0,0) scale(1)} 35%{transform:translate(55px,-48px) scale(1.08)} 70%{transform:translate(-38px,28px) scale(0.93)} }
+@keyframes orbB  { 0%,100%{transform:translate(0,0) scale(1)} 42%{transform:translate(-52px,38px) scale(1.07)} 78%{transform:translate(34px,-32px) scale(0.95)} }
+@keyframes orbC  { 0%,100%{transform:translate(0,0) scale(1)} 55%{transform:translate(28px,44px) scale(1.1)} }
+@keyframes pageIn    { 0%{opacity:0;transform:translateY(28px) scale(0.96)} 65%{opacity:1;transform:translateY(-3px) scale(1.005)} 100%{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes cardIn    { 0%{opacity:0;transform:translateY(24px) scale(0.96)} 65%{opacity:1;transform:translateY(-2px) scale(1.005)} 100%{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes fadeUp    { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideLeft { from{opacity:0;transform:translateX(-22px)} to{opacity:1;transform:translateX(0)} }
+@keyframes rowIn     { from{opacity:0;transform:translateX(-14px)} to{opacity:1;transform:translateX(0)} }
+@keyframes msgMe     { from{opacity:0;transform:translateX(18px) scale(0.93)} to{opacity:1;transform:translateX(0) scale(1)} }
+@keyframes msgThem   { from{opacity:0;transform:translateX(-18px) scale(0.93)} to{opacity:1;transform:translateX(0) scale(1)} }
+@keyframes topbarIn  { from{opacity:0;transform:translateY(-12px)} to{opacity:1;transform:translateY(0)} }
+@keyframes dropIn    { from{opacity:0;transform:translateY(-8px) scale(0.96)} to{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes typingBounce { 0%,80%,100%{transform:translateY(0);opacity:.3} 40%{transform:translateY(-6px);opacity:1} }
+@keyframes ping      { 0%{transform:scale(1);opacity:.8} 70%,100%{transform:scale(2.4);opacity:0} }
+@keyframes shimmer   { 0%{background-position:-300% center} 100%{background-position:300% center} }
+@keyframes breathe   { 0%,100%{transform:scale(1) rotate(-1deg);filter:drop-shadow(0 8px 22px rgba(139,92,246,0.55))} 50%{transform:scale(1.06) rotate(1.5deg);filter:drop-shadow(0 14px 38px rgba(139,92,246,0.75))} }
+@keyframes spin      { to{transform:rotate(360deg)} }
+@keyframes sendRing  { 0%{box-shadow:0 0 0 0 var(--accent-glow)} 60%{box-shadow:0 0 0 10px transparent} 100%{box-shadow:0 0 0 0 transparent} }
+@keyframes sidebarIn { from{opacity:0;transform:translateX(-18px)} to{opacity:1;transform:translateX(0)} }
+@keyframes mainIn    { from{opacity:0;transform:scale(0.99)} to{opacity:1;transform:scale(1)} }
+@keyframes lineGrow  { from{width:0;opacity:0} to{width:100%;opacity:1} }
+@keyframes inputFocusGlow { from{box-shadow:0 0 0 0 rgba(167,139,250,0.4)} to{box-shadow:0 0 0 4px rgba(167,139,250,0.15)} }
+
+/* ── Glass utility ── */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+}
+.glass-card {
+  background: rgba(255,255,255,0.055);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255,255,255,0.13);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.08) inset;
+}
+
+/* ── Shimmer button ── */
+.btn-shimmer {
+  background: linear-gradient(120deg, #a78bfa 0%, #818cf8 35%, #c476ff 65%, #a78bfa 100%);
+  background-size: 300% auto;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  transition: background-position 0.55s ease, transform 0.18s ease, box-shadow 0.22s ease;
+  box-shadow: 0 4px 20px rgba(139,92,246,0.4), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.btn-shimmer:hover:not(:disabled) {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 36px rgba(139,92,246,0.6), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-shimmer:active:not(:disabled) { transform: scale(0.98); }
+
+/* ── Text gradient ── */
+.text-grad {
+  background: linear-gradient(135deg, #a78bfa 0%, #818cf8 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Scrollbar ── */
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* ── Mobile transitions ── */
+@media (max-width: 640px) {
+  .mob-sidebar { position:absolute !important; inset:0; width:100% !important; z-index:20; transition:transform 0.32s cubic-bezier(0.4,0,0.2,1); }
+  .mob-sidebar-hidden { transform:translateX(-100%); pointer-events:none; }
+  .mob-main { position:absolute !important; inset:0; width:100%; transition:transform 0.32s cubic-bezier(0.4,0,0.2,1); transform:translateX(100%); }
+  .mob-main-visible { transform:translateX(0) !important; }
+}
